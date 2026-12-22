@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ตลาดลวง เกมไพ่บลัฟ</title>
+<meta name="theme-color" content="#3b2338">
+<link rel="icon" href="assets/coin.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ========== หน้าแรก ========== -->
+<main id="home" class="screen">
+  <header><h1>ตลาดลวง</h1><p>เกมไพ่บลัฟ 2-10 คน</p></header>
+  <img class="scene" src="assets/scene.svg" alt="คางคก ตุ่น นาก กิ้งก่า และเต่า นั่งอยู่หลังโต๊ะไพ่">
+  <div class="felt">
+
+    <!-- เลือกโหมด -->
+    <div id="pickMode" class="modes">
+      <button id="modeBot" class="mode"><img src="assets/robot.svg" alt=""><b>เล่นกับบอท</b><small>เริ่มได้ทันที</small></button>
+      <button id="modeFriends" class="mode"><img src="assets/phones.svg" alt=""><b>เล่นกับเพื่อน</b><small>สร้างห้องหรือใส่รหัส</small></button>
+    </div>
+    <button id="resumeBtn" class="btn sun" hidden></button>
+
+    <!-- เล่นกับบอท -->
+    <form id="botForm" class="panel" hidden>
+      <h2>เล่นกับบอท</h2>
+      <label for="botName">ชื่อของคุณ</label>
+      <input id="botName" class="nameBox" maxlength="12" autocomplete="nickname" placeholder="เช่น มิ้นต์">
+      <span class="label" id="botCountLabel">จำนวนบอท</span>
+      <div class="stepper" role="group" aria-labelledby="botCountLabel">
+        <button type="button" id="botLess" aria-label="ลดบอท">−</button>
+        <output id="botCount">3</output>
+        <button type="button" id="botMore" aria-label="เพิ่มบอท">+</button>
+      </div>
+      <button class="btn hot">เริ่มเล่น</button>
+      <button type="button" class="btn ghost back">กลับ</button>
+    </form>
+
+    <!-- เล่นกับเพื่อน -->
+    <form id="friendForm" class="panel" hidden>
+      <h2 id="friendTitle">เล่นกับเพื่อน</h2>
+      <label for="friendName">ชื่อของคุณ</label>
+      <input id="friendName" class="nameBox" maxlength="12" autocomplete="nickname" placeholder="เช่น มิ้นต์">
+      <button type="button" id="createBtn" class="btn hot">สร้างห้องใหม่</button>
+      <label for="codeInput">มีรหัสห้องจากเพื่อน</label>
+      <div class="pair">
+        <input id="codeInput" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="รหัส 4 ตัว">
+        <button id="joinBtn" class="btn">เข้าห้อง</button>
+      </div>
+      <p id="friendError" class="error" role="alert"></p>
+      <button type="button" class="btn ghost back">กลับ</button>
+    </form>
+  </div>
+</main>
+
+<!-- ========== ห้องรอเพื่อน ========== -->
+<main id="lobby" class="screen" hidden>
+  <div class="panel wide">
+    <p>รหัสห้อง</p>
+    <strong id="lobbyCode"></strong>
+    <button id="inviteBtn" class="btn sun">คัดลอกลิงก์ชวนเพื่อน</button>
+    <p id="localWarn" class="warn" hidden>ลิงก์นี้เปิดได้เฉพาะเครื่องนี้ ให้เปิดเกมผ่านลิงก์อินเทอร์เน็ตหรือเลข IP ในหน้าต่างเซิร์ฟเวอร์ก่อนชวนเพื่อน</p>
+    <h2 id="lobbyCount"></h2>
+    <ul id="lobbySeats"></ul>
+    <p id="lobbyHint"></p>
+    <button id="startBtn" class="btn hot">เริ่มเกม</button>
+    <button id="lobbyLeave" class="btn ghost">ออกจากห้อง</button>
+  </div>
+</main>
+
+<!-- ========== โต๊ะเกม ========== -->
+<main id="table" class="screen" hidden>
+  <header class="bar">
+    <span id="roomTag"></span>
+    <nav><button id="guideBtn">วิธีเล่น</button><button id="logBtn">บันทึก</button><button id="leaveBtn">ออก</button></nav>
+  </header>
+
+  <section id="arena" aria-label="โต๊ะเกม">
+    <div class="board"></div>
+    <div id="stage">
+      <p id="headline"></p>
+      <div id="spot"></div>
+      <p id="caption" aria-live="polite"></p>
+      <div class="piles"><span id="deck" title="กองการ์ด"><b></b></span><span id="bank" title="กองกลาง"><img src="assets/coin.svg" alt=""><img src="assets/coin.svg" alt=""><img src="assets/coin.svg" alt=""></span></div>
+    </div>
+    <div id="seats"></div>
+  </section>
+
+  <section id="dock" aria-label="ของคุณ">
+    <div id="clock"><i></i></div>
+    <div id="hand"></div>
+    <div class="me">
+      <span id="myToken" class="token"></span>
+      <b id="myName"></b>
+      <span class="coins"><img src="assets/coin.svg" alt="เหรียญ"><b class="n"></b></span>
+      <button id="hideBtn">ซ่อนไพ่</button>
+    </div>
+    <div id="ask"></div>
+  </section>
+</main>
+
+<div id="notice" role="status"></div>
+<dialog id="sheet"></dialog>
+
+<script src="shared/rules.js"></script>
+<script src="shared/gameLogic.js"></script>
+<script src="shared/bot.js"></script>
+<script src="ui.js"></script>
+<script src="table.js"></script>
+<script src="local.js"></script>
+<script src="online.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
